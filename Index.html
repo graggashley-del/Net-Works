@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Job Search Tracker — Ashley Gragg</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+:root {
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --bg: #fafaf9; --bg1: #ffffff; --bg2: #f5f5f4;
+  --bg-info: #eff6ff; --bg-success: #f0fdf4; --bg-warning: #fffbeb; --bg-danger: #fef2f2;
+  --t1: #1c1917; --t2: #57534e; --t3: #a8a29e;
+  --t-info: #1d4ed8; --t-success: #15803d; --t-warning: #b45309; --t-danger: #dc2626;
+  --b2: #d6d3d1; --b3: #e7e5e4;
+  --b-info: #bfdbfe; --b-success: #bbf7d0; --b-warning: #fde68a; --b-danger: #fecaca;
+  --r-md: 8px; --r-lg: 12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);padding:1.5rem;max-width:960px;margin:0 auto}
+h1{font-size:17px;font-weight:600;margin-bottom:1.5rem;display:flex;align-items:center;gap:8px}
+input,select,textarea,button{font-family:var(--font);border-radius:var(--r-md);border:0.5px solid var(--b2);padding:6px 10px;outline:none;background:var(--bg1);color:var(--t1);font-size:13px}
+input:focus,select:focus,textarea:focus{border-color:var(--t-info)}
+.nav{display:flex;gap:5px;margin-bottom:1.25rem;border-bottom:0.5px solid var(--b3);padding-bottom:.875rem;flex-wrap:wrap;align-items:flex-end}
+.nb{background:none;border:none;padding:5px 11px;border-radius:var(--r-md);font-size:13px;cursor:pointer;color:var(--t2);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.nb.on{background:var(--bg2);color:var(--t1);font-weight:500}
+.nsub{font-size:10px;color:var(--t3);display:flex;gap:3px}
+.np{cursor:pointer;padding:1px 5px;border-radius:8px;border:0.5px solid transparent;font-size:10px;color:var(--t3)}
+.np:hover{border-color:var(--b2)}.np.on{color:var(--t-info);font-weight:500}
+.sec{display:none}.sec.on{display:block}
+.rems{display:flex;flex-direction:column;gap:7px;margin-bottom:1.1rem}
+.rbanner{border-radius:var(--r-md);padding:9px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rbanner.warn{background:var(--bg-warning);border:0.5px solid var(--b-warning)}
+.rbanner.info{background:var(--bg-info);border:0.5px solid var(--b-info)}
+.rbt{font-size:12px;line-height:1.5}.rbt.warn{color:var(--t-warning)}.rbt.info{color:var(--t-info)}
+.rdx{background:none;border:none;cursor:pointer;opacity:.5;font-size:12px;padding:0;flex-shrink:0}
+.rdx:hover{opacity:1}.rdx.warn{color:var(--t-warning)}.rdx.info{color:var(--t-info)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:1.25rem}
+.qbtn{border:0.5px solid var(--b2);background:var(--bg1);border-radius:var(--r-lg);padding:12px 10px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:5px}
+.qbtn:hover{background:var(--bg2)}.qbtn i{font-size:18px}
+.ql{font-size:12px;font-weight:500}.qs{font-size:11px;color:var(--t3)}
+.qbtn.li i{color:#1a65a3}.qbtn.em i{color:#c4522a}.qbtn.ro i{color:#5c439c}.qbtn.me i{color:#1a7a4a}.qbtn.bu i{color:#888780}
+.lf{background:var(--bg2);border-radius:var(--r-lg);padding:.875rem 1rem;margin-bottom:1.25rem;display:none}
+.lf.on{display:block}.lf h3{font-size:13px;font-weight:500;margin-bottom:10px}
+.lfr{display:flex;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+.lfr input,.lfr select{flex:1;min-width:130px}
+.lfr textarea{flex:1;min-width:100%;resize:none;height:54px}
+.lfa{display:flex;gap:7px;justify-content:flex-end;margin-top:8px}
+.bp{background:var(--bg-info);color:var(--t-info);border:0.5px solid var(--b-info);border-radius:var(--r-md);padding:6px 16px;font-size:12px;font-weight:500;cursor:pointer}
+.bs{background:none;border:0.5px solid var(--b2);border-radius:var(--r-md);padding:6px 12px;font-size:12px;cursor:pointer;color:var(--t2)}
+.bsu{background:var(--bg-success);color:var(--t-success);border:0.5px solid var(--b-success);border-radius:var(--r-md);padding:6px 12px;font-size:12px;font-weight:500;cursor:pointer}
+.bda{background:none;border:0.5px solid var(--b-danger);border-radius:var(--r-md);padding:5px 9px;font-size:11px;cursor:pointer;color:var(--t-danger)}
+.flist{display:flex;flex-direction:column;gap:7px}
+.fi{background:var(--bg1);border:0.5px solid var(--b3);border-radius:var(--r-lg);padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.fic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ic-li{background:#e6f1fb;color:#185fa5}.ic-em{background:#faece7;color:#993c1d}.ic-ro{background:#eeedfe;color:#3c3489}.ic-me{background:#e1f5ee;color:#0f6e56}.ic-bu{background:#f1efe8;color:#5f5e5a}
+.fm{flex:1;min-width:0}.ft{display:flex;justify-content:space-between;align-items:baseline;gap:7px}
+.fl{font-size:12px;font-weight:500}.fti{font-size:10px;color:var(--t3);white-space:nowrap}
+.fn{font-size:11px;color:var(--t2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc{font-size:10px;color:var(--t3);margin-top:2px}
+.dbt{background:none;border:none;cursor:pointer;color:var(--t3);font-size:13px;padding:0 3px;opacity:.5}
+.dbt:hover{opacity:1;color:var(--t-danger)}.empty{text-align:center;padding:1.5rem;color:var(--t3);font-size:13px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:1.25rem}
+.pcol{background:var(--bg2);border-radius:var(--r-lg);padding:10px}
+.pcol h4{font-size:11px;font-weight:500;color:var(--t2);margin-bottom:7px;display:flex;align-items:center;gap:5px}
+.pcs{display:flex;flex-direction:column;gap:5px}
+.pc{background:var(--bg1);border:0.5px solid var(--b3);border-radius:var(--r-md);padding:7px 9px;cursor:pointer}
+.pc:hover{background:var(--bg2)}.pcc{font-size:12px;font-weight:500}.pcr{font-size:10px;color:var(--t2);margin-top:1px}.pcl{font-size:9px;color:var(--t3);margin-top:2px}
+.pcmt{font-size:11px;color:var(--t3);text-align:center;padding:10px 0}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem}
+.sc{background:var(--bg2);border-radius:var(--r-md);padding:10px;text-align:center}
+.sn{font-size:22px;font-weight:500}.sl{font-size:11px;color:var(--t2);margin-top:2px}
+.wsec{background:var(--bg1);border:0.5px solid var(--b3);border-radius:var(--r-lg);padding:.875rem 1rem;margin-bottom:8px}
+.wsec h3{font-size:13px;font-weight:500;margin-bottom:8px}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.blbl{font-size:11px;color:var(--t2);width:72px;flex-shrink:0}
+.btrk{flex:1;height:7px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.bfil{height:100%;border-radius:3px}
+.bfil.li{background:#378add}.bfil.em{background:#d85a30}.bfil.ro{background:#7f77dd}.bfil.me{background:#1d9e75}.bfil.bu{background:#888780}
+.bcnt{font-size:11px;color:var(--t3);width:20px;text-align:right;flex-shrink:0}
+.tcrow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--b3)}
+.tcrow:last-child{border-bottom:none}.tcn{font-size:12px}.tcc{font-size:11px;color:var(--t3)}
+.scan-box{background:var(--bg2);border-radius:var(--r-lg);padding:1rem;margin-bottom:.875rem}
+.scan-box h3{font-size:14px;font-weight:500;margin-bottom:5px}
+.scan-desc{font-size:12px;color:var(--t2);line-height:1.6}
+.scan-how{background:var(--bg-warning);border:0.5px solid var(--b-warning);border-radius:var(--r-lg);padding:10px 14px;font-size:12px;color:var(--t-warning);line-height:1.6;margin-bottom:.875rem}
+.rvlist{display:flex;flex-direction:column;gap:7px;margin-top:.875rem}
+.rvi{background:var(--bg1);border:0.5px solid var(--b3);border-radius:var(--r-lg);padding:10px 12px}
+.rvtop{display:flex;justify-content:space-between;gap:7px;margin-bottom:3px}
+.rvsub{font-size:12px;font-weight:500;flex:1}.rvdt{font-size:10px;color:var(--t3);white-space:nowrap}
+.rvfr{font-size:10px;color:var(--t2);margin-bottom:7px}
+.rvnote{font-size:11px;color:var(--t2);background:var(--bg2);border-radius:var(--r-md);padding:5px 7px;margin-bottom:7px;line-height:1.5}
+.rvf{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px}
+.rvf input,.rvf select{font-size:11px;padding:4px 7px}
+.rvbadge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:9px;font-weight:500;margin-bottom:7px}
+.rvbadge.email{background:#faece7;color:#993c1d}.rvbadge.role{background:#eeedfe;color:#3c3489}.rvbadge.meeting{background:#e1f5ee;color:#0f6e56}.rvbadge.linkedin{background:#e6f1fb;color:#185fa5}
+.rva{display:flex;gap:5px;justify-content:flex-end}
+.appbar{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:var(--bg-success);border-radius:var(--r-md);border:0.5px solid var(--b-success);margin-bottom:8px}
+.appbar span{font-size:12px;color:var(--t-success);font-weight:500}
+.pnotice{font-size:12px;color:var(--t3);padding:8px 0;text-align:center}
+.rhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:.875rem}
+.rhdr h3{font-size:14px;font-weight:500}
+.rcards{display:flex;flex-direction:column;gap:10px}
+.rcard{background:var(--bg1);border:0.5px solid var(--b3);border-radius:var(--r-lg);overflow:hidden}
+.rch{padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;cursor:pointer}
+.rch:hover{background:var(--bg2)}.rchl{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.rchco{font-size:14px;font-weight:500}.rchti{font-size:11px;color:var(--t2)}
+.rchr{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.spill{font-size:10px;padding:2px 7px;border-radius:9px;font-weight:500;white-space:nowrap}
+.sp-int{background:#e1f5ee;color:#0f6e56}.sp-sav{background:#eeedfe;color:#3c3489}.sp-app{background:#e6f1fb;color:#185fa5}.sp-rej{background:#f1efe8;color:#5f5e5a}.sp-off{background:#faeeda;color:#854f0b}
+.rcb{border-top:0.5px solid var(--b3);padding:12px;display:none}.rcb.on{display:block}
+.rfgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.rfield{display:flex;flex-direction:column;gap:3px}
+.rfl{font-size:10px;color:var(--t3);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.rfv{font-size:12px;color:var(--t1)}.rfv input,.rfv textarea,.rfv select{width:100%}
+.rfv textarea{resize:none;height:66px}.rfv a{color:var(--t-info);text-decoration:none;word-break:break-all}
+.rfv a:hover{text-decoration:underline}.rnf{margin-bottom:10px}
+.ract{display:flex;gap:7px;justify-content:flex-end;padding-top:7px;border-top:0.5px solid var(--b3)}
+.amini{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--b3)}
+.amini h4{font-size:11px;font-weight:500;color:var(--t2);margin-bottom:6px}
+.mitem{display:flex;justify-content:space-between;padding:3px 0;border-bottom:0.5px solid var(--b3);gap:7px}
+.mitem:last-child{border-bottom:none}.mil{font-size:11px}.mit{font-size:10px;color:var(--t3);white-space:nowrap}
+</style>
+</head>
+<body>
+<h1><i class="ti ti-briefcase"></i>Job Search Tracker</h1>
+<div class="nav">
+  <button class="nb on" onclick="showTab('log',this)"><span><i class="ti ti-bolt" style="font-size:13px;vertical-align:-1px;margin-right:3px"></i>Log</span></button>
+  <button class="nb" onclick="showTab('roles',this)"><span><i class="ti ti-briefcase" style="font-size:13px;vertical-align:-1px;margin-right:3px"></i>Roles</span></button>
+  <button class="nb" onclick="showTab('scanner',this)"><span><i class="ti ti-mail-search" style="font-size:13px;vertical-align:-1px;margin-right:3px"></i>Gmail scan</span><span class="nsub"><span class="np" id="p7" onclick="setDays(7,event)">7d</span><span class="np on" id="p14" onclick="setDays(14,event)">14d</span><span class="np" id="p30" onclick="setDays(30,event)">30d</span></span></button>
+  <button class="nb" onclick="showTab('feed',this)"><span><i class="ti ti-activity" style="font-size:13px;vertical-align:-1px;margin-right:3px"></i>Activity</span></button>
+  <button class="nb" onclick="showTab('pipe',this)"><span><i class="ti ti-layout-columns" style="font-size:13px;vertical-align:-1px;margin-right:3px"></i>Pipeline</span></button>
+  <button class="nb" onclick="showTab('week',this)"><span><i class="ti ti-chart-bar" style="font-size:13px;vertical-align:-1px;margin-right:3px"></i>Summary</span></button>
+</div>
+<div id="tab-log" class="sec on">
+  <div id="rem-area" class="rems"></div>
+  <div class="qgrid">
+    <button class="qbtn li" onclick="openLog('linkedin')"><i class="ti ti-brand-linkedin"></i><span class="ql">LinkedIn outreach</span><span class="qs">Message, connect, follow up</span></button>
+    <button class="qbtn em" onclick="openLog('email')"><i class="ti ti-mail"></i><span class="ql">Email</span><span class="qs">Sent, replied, followed up</span></button>
+    <button class="qbtn ro" onclick="openLog('role')"><i class="ti ti-briefcase"></i><span class="ql">Role researched</span><span class="qs">Found, saved, applied</span></button>
+    <button class="qbtn me" onclick="openLog('meeting')"><i class="ti ti-calendar"></i><span class="ql">Meeting / call</span><span class="qs">Interview, coffee chat</span></button>
+    <button class="qbtn bu" onclick="openLog('build')"><i class="ti ti-code"></i><span class="ql">Built something</span><span class="qs">App, tool, project</span></button>
+  </div>
+  <div id="log-form" class="lf">
+    <h3 id="lf-title">Log activity</h3>
+    <div class="lfr"><input type="text" id="lf-co" placeholder="Company (optional)"/><input type="text" id="lf-ct" placeholder="Contact / role (optional)"/></div>
+    <div class="lfr"><select id="lf-st"></select></div>
+    <div class="lfr"><textarea id="lf-no" placeholder="Notes (optional)"></textarea></div>
+    <div class="lfa"><button class="bs" onclick="closeLog()">Cancel</button><button class="bp" onclick="saveLog()">Save</button></div>
+  </div>
+  <div id="recent-feed" class="flist"></div>
+</div>
+<div id="tab-roles" class="sec">
+  <div class="rhdr"><h3>Role profiles</h3><button class="bp" onclick="addRole()" style="font-size:11px;padding:5px 12px"><i class="ti ti-plus" style="font-size:11px;vertical-align:-1px;margin-right:3px"></i>Add role</button></div>
+  <div id="rcards" class="rcards"></div>
+</div>
+<div id="tab-scanner" class="sec">
+  <div class="scan-how"><strong>How to use Gmail scan:</strong> In Claude chat, type <code>GMAIL_SCAN_REQUEST:14</code> and send. Claude reads your Gmail and returns a JSON block inside <code>SCAN_RESULTS</code> tags. Copy just the JSON (the part starting with <code>{"emails":[</code>) and paste it below, then click Load.</div>
+  <div class="scan-box">
+    <h3><i class="ti ti-mail-search" style="font-size:15px;vertical-align:-2px;margin-right:5px"></i>Paste scan results</h3>
+    <p class="scan-desc" style="margin-bottom:8px">Paste the JSON from Claude's scan results, then click Load to review.</p>
+    <textarea id="scan-paste" style="width:100%;height:80px;font-size:11px;resize:none;margin-bottom:8px" placeholder='{"emails":[...]}'></textarea>
+    <button class="bp" onclick="loadPasted()"><i class="ti ti-download" style="font-size:12px;vertical-align:-1px;margin-right:4px"></i>Load results</button>
+  </div>
+  <div id="rv-area"><div class="pnotice" id="rv-msg">No scan results yet.</div></div>
+</div>
+<div id="tab-feed" class="sec"><div id="all-feed" class="flist"></div></div>
+<div id="tab-pipe" class="sec">
+  <div class="pgrid">
+    <div class="pcol"><h4><i class="ti ti-eye" style="font-size:13px"></i>Researching</h4><div class="pcs" id="pp-res"></div></div>
+    <div class="pcol"><h4><i class="ti ti-send" style="font-size:13px"></i>Reached out</h4><div class="pcs" id="pp-rea"></div></div>
+    <div class="pcol"><h4><i class="ti ti-mail-opened" style="font-size:13px"></i>In conversation</h4><div class="pcs" id="pp-con"></div></div>
+    <div class="pcol"><h4><i class="ti ti-users" style="font-size:13px"></i>Interviewing</h4><div class="pcs" id="pp-int"></div></div>
+  </div>
+</div>
+<div id="tab-week" class="sec">
+  <div class="sgrid">
+    <div class="sc"><div class="sn" id="sw-t">0</div><div class="sl">This week</div></div>
+    <div class="sc"><div class="sn" id="sw-l">0</div><div class="sl">LinkedIn</div></div>
+    <div class="sc"><div class="sn" id="sw-r">0</div><div class="sl">Roles</div></div>
+    <div class="sc"><div class="sn" id="sw-m">0</div><div class="sl">Meetings</div></div>
+  </div>
+  <div class="wsec"><h3>Activity breakdown — this week</h3><div id="wbars"></div></div>
+  <div class="wsec"><h3>Most active companies</h3><div id="wtops"></div></div>
+</div>
+<script>
+const T={linkedin:{label:'LinkedIn outreach',icon:'ti-brand-linkedin',cls:'li',ic:'ic-li',s:['Connected','Messaged','Followed up','Got reply']},email:{label:'Email',icon:'ti-mail',cls:'em',ic:'ic-em',s:['Sent','Replied','Followed up','Got reply']},role:{label:'Role researched',icon:'ti-briefcase',cls:'ro',ic:'ic-ro',s:['Found & saved','Applied','Rejected','Offer received']},meeting:{label:'Meeting / call',icon:'ti-calendar',cls:'me',ic:'ic-me',s:['Scheduled','Completed','Coffee chat','Interview']},build:{label:'Built something',icon:'ti-code',cls:'bu',ic:'ic-bu',s:['Started','Shipped','Updated']}};
+const SC={'Interview':'sp-int','Found & saved':'sp-sav','Applied':'sp-app','Rejected':'sp-rej','Offer received':'sp-off'};
+const SEED_E=[
+  {type:'role',status:'Rejected',company:'Maven Clinic',contact:'Jordan Zimmerman',note:'Rejection received after interview. Ashley replied requesting feedback. Director, Strategy & Operations.',ts:new Date('2026-05-21').getTime()},
+  {type:'email',status:'Sent',company:'Maven Clinic',contact:'Jordan Zimmerman',note:'Thank you after interview. Referenced AI adoption and KPI framework work.',ts:new Date('2026-05-20').getTime()},
+  {type:'email',status:'Sent',company:'Maven Clinic',contact:'Sam Cho (via Trey Graham)',note:'Intro via Trey Graham at Accenture.',ts:new Date('2026-05-13').getTime()},
+  {type:'linkedin',status:'Messaged',company:'Iterative Health',contact:'Danijela (intro to Russ Millikan)',note:'Reached out asking for intro to Russ Millikan for Director, Strategy & Operations role.',ts:new Date('2026-05-21').getTime()},
+  {type:'linkedin',status:'Messaged',company:'Iterative Health',contact:'Julie Chang (linkedin.com/in/juliehchang)',note:'Messaged Julie Chang on LinkedIn regarding Iterative Health role.',ts:new Date('2026-05-21').getTime()},
+  {type:'role',status:'Applied',company:'Iterative Health',contact:'',note:'Applied to Director, Strategy & Operations role via Greenhouse. Confirmation received May 21.',ts:new Date('2026-05-21').getTime()},
+  {type:'linkedin',status:'Got reply',company:'Iterative Health',contact:'Julie Chang',note:'Julie Chang viewed LinkedIn profile after outreach but has not responded.',ts:new Date('2026-05-21').getTime()},
+  {type:'role',status:'Applied',company:'Socure',contact:'',note:'Applied via Greenhouse. Chief of Staff (CoS), Commercial. Reports to President & CCO. NYC.',ts:new Date('2026-05-21').getTime()},
+  {type:'linkedin',status:'Followed up',company:'Legend Biotech',contact:'Ali Rabe (intro via Annie)',note:'Discussed Head of Business Operations. Internal referral. Followed up via text May 20.',ts:new Date('2026-05-20').getTime()},
+  {type:'role',status:'Applied',company:'Legend Biotech',contact:'Ali Rabe',note:'Internal application — Head, Business Operations & Alliance Management.',ts:new Date('2026-05-11').getTime()},
+  {type:'role',status:'Applied',company:'Veho',contact:'',note:'VP Business Operations, Strategy & People. Applied via Greenhouse/Gem.',ts:new Date('2026-05-08').getTime()},
+  {type:'role',status:'Applied',company:'Thesis',contact:'',note:'Chief of Staff. Applied via Greenhouse.',ts:new Date('2026-05-07').getTime()},
+  {type:'role',status:'Applied',company:'Iterative Health',contact:'',note:'Chief of Staff to CEO — applied via Greenhouse Apr 20.',ts:new Date('2026-04-20').getTime()},
+  {type:'role',status:'Found & saved',company:'Formation Bio',contact:'',note:'Chief of Staff Special Projects — $204K-$260K.',ts:new Date('2026-05-14').getTime()},
+  {type:'role',status:'Found & saved',company:'Atrix AI',contact:'',note:'Chief of Staff to CEO.',ts:new Date('2026-05-14').getTime()},
+  {type:'role',status:'Rejected',company:'Avalara',contact:'',note:'Senior Director Global Business Transformation — outside biopharma.',ts:new Date('2026-04-20').getTime()},
+  {type:'role',status:'Rejected',company:'Proxima',contact:'',note:'TechBio operations role — too junior.',ts:new Date('2026-04-20').getTime()},
+];
+const SEED_R=[
+  {id:'rp_maven',company:'Maven Clinic',title:'Director, Strategy & Operations',status:'Rejected',comp:'Not listed publicly',contact:'Jordan Zimmerman + Sam Cho (via Trey Graham)',url:'',notes:'Rejected May 21. Ashley replied requesting feedback. Interview call May 18 with Jordan Zimmerman. Women\'s and family health platform.'},
+  {id:'rp_legend',company:'Legend Biotech',title:'Head, Business Operations & Alliance Management',status:'Applied',comp:'Not listed',contact:'Ali Rabe (intro via Annie)',url:'',notes:'Biopharma. Internal referral via Ali Rabe (intro through Annie). Applied internally May 11. Followed up via text May 20.'},
+  {id:'rp_socure',company:'Socure',title:'Chief of Staff (CoS), Commercial',status:'Applied',comp:'Not listed (equity + bonus + base)',contact:'',url:'https://jobs.ashbyhq.com/socure/a3ef201b-b885-42fd-9436-47df7052bfc7',notes:'CoS to President & Chief Commercial Officer. Cross-functional alignment across Sales, Marketing, Partnerships, Revenue Ops, Product, Finance. NYC hub. Digital identity verification SaaS. Applied May 21.'},
+  {id:'rp_iterative',company:'Iterative Health',title:'Chief of Staff to CEO / Director, Strategy & Operations',status:'Applied',comp:'$220,000 - $275,000',contact:'Jonathan Ng (CEO), Russ Millikan, Julie Chang',url:'https://job-boards.greenhouse.io/iterativehealth/jobs/4625798006',notes:'AI-powered GI healthcare. NYC/Cambridge hybrid. Applied Apr 20 CoS to CEO. Also applied Director S&O May 21. Danijela asked to intro Russ Millikan (May 21). Julie Chang messaged (May 21) - viewed profile, no response yet.'},
+  {id:'rp_veho',company:'Veho',title:'VP Business Operations, Strategy & People',status:'Applied',comp:'$250,000 - $275,000',contact:'',url:'https://jobs.gem.com/veho-technologies/am9icG9zdDqlWh66Kx047-_zerOPNr-o',notes:'eCommerce last-mile logistics. Reports to CFO. NYC hybrid. Applied May 8.'},
+  {id:'rp_thesis',company:'Thesis',title:'Chief of Staff',status:'Applied',comp:'Not listed',contact:'',url:'https://boards.greenhouse.io/thesiscareers/jobs/4116359007',notes:'Personalized nootropics, NYC. ~24 employees, Series A ($13.5M). Applied May 7.'},
+  {id:'rp_formation',company:'Formation Bio',title:'Chief of Staff, Special Projects',status:'Found & saved',comp:'$204,000 - $260,000',contact:'',url:'https://boards.greenhouse.io/formationbio/jobs/6165180',notes:'AI-driven drug development, a16z/Sequoia/Sanofi backed. NYC hybrid 2d/week.'},
+  {id:'rp_atrix',company:'Atrix AI',title:'Chief of Staff to CEO',status:'Found & saved',comp:'Not listed',contact:'',url:'https://jobs.ashbyhq.com/pear/ae4264a4-5399-4b2b-a90f-a6683b361ed2',notes:'Health-tech NYC startup via Pear VC. Early stage.'},
+];
+let curType=null,entries=[],reviews=[],roles=[],scanDays=14,dismissed=new Set(),expanded=new Set(),editing=new Set();
+function save(){try{localStorage.setItem('jst_entries',JSON.stringify(entries));}catch(e){}}
+function saveRoles(){try{localStorage.setItem('jst_roles',JSON.stringify(roles));}catch(e){}}
+function saveRev(){try{localStorage.setItem('jst_review',JSON.stringify(reviews));}catch(e){}}
+function saveDis(){try{localStorage.setItem('jst_dis',JSON.stringify([...dismissed]));}catch(e){}}
+function load(){
+  try{const v=localStorage.getItem('jst_entries');if(v)entries=JSON.parse(v);}catch(e){}
+  if(!entries.length){entries=SEED_E.map((r,i)=>({...r,id:Date.now()+i}));save();}
+  try{const v=localStorage.getItem('jst_roles');if(v)roles=JSON.parse(v);}catch(e){}
+  if(!roles.length){roles=SEED_R;saveRoles();}
+  try{const v=localStorage.getItem('jst_review');if(v)reviews=JSON.parse(v);}catch(e){}
+  try{const v=localStorage.getItem('jst_scandays');if(v){scanDays=parseInt(v);updPills();}}catch(e){}
+  try{const v=localStorage.getItem('jst_dis');if(v)dismissed=new Set(JSON.parse(v));}catch(e){}
+  renderAll();renderRem();
+}
+function updPills(){[7,14,30].forEach(d=>{const p=document.getElementById('p'+d);if(p)p.classList.toggle('on',d===scanDays);});}
+function setDays(d,e){e.stopPropagation();scanDays=d;updPills();localStorage.setItem('jst_scandays',String(d));}
+function showTab(t,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+t).classList.add('on');
+  if(btn)btn.classList.add('on');
+  if(t==='feed')renderFeed('all-feed',entries);
+  if(t==='pipe')renderPipe();if(t==='week')renderWeek();
+  if(t==='roles')renderRoles();if(t==='scanner'&&reviews.length)renderReview();
+}
+function renderRem(){
+  const el=document.getElementById('rem-area');if(!el)return;
+  const now=Date.now(),d7=7*864e5,bs=[];
+  const active=entries.filter(e=>e.status!=='Rejected'&&e.status!=='Offer received');
+  const ol=active.length?Math.max(...active.map(e=>e.ts)):0;
+  const og=now-ol,od=Math.floor(og/864e5),ok='ov_'+Math.floor(ol/864e5);
+  if(og>d7&&!dismissed.has(ok))bs.push({key:ok,type:'warn',text:'No job search activity logged in <strong>'+od+' days</strong> — time to get back in the mix.'});
+  const byC={};
+  active.forEach(e=>{if(!e.company)return;const k=e.company.toLowerCase();if(!byC[k])byC[k]={name:e.company,lastTs:0};if(e.ts>byC[k].lastTs)byC[k].lastTs=e.ts;});
+  Object.values(byC).forEach(c=>{
+    const g=now-c.lastTs,d=Math.floor(g/864e5),k='co_'+c.name.toLowerCase()+'_'+Math.floor(c.lastTs/864e5);
+    if(g>d7&&!dismissed.has(k))bs.push({key:k,type:'info',text:'No activity on <strong>'+c.name+'</strong> in '+d+' days — worth a follow-up?'});
+  });
+  if(!bs.length){el.innerHTML='';return;}
+  el.innerHTML=bs.map(b=>'<div class="rbanner '+b.type+'"><span class="rbt '+b.type+'"><i class="ti ti-bell" style="font-size:12px;vertical-align:-1px;margin-right:4px"></i>'+b.text+'</span><button class="rdx '+b.type+'" onclick="disDis(\''+b.key+'\')"><i class="ti ti-x" style="font-size:12px"></i></button></div>').join('');
+}
+function disDis(k){dismissed.add(k);saveDis();renderRem();}
+function openLog(type){
+  curType=type;const Ty=T[type];
+  document.getElementById('lf-title').textContent='Log — '+Ty.label;
+  document.getElementById('lf-st').innerHTML=Ty.s.map(s=>'<option>'+s+'</option>').join('');
+  ['lf-co','lf-ct','lf-no'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('log-form').classList.add('on');document.getElementById('lf-co').focus();
+}
+function closeLog(){document.getElementById('log-form').classList.remove('on');curType=null;}
+function saveLog(){
+  if(!curType)return;
+  entries.unshift({id:Date.now(),type:curType,status:document.getElementById('lf-st').value,company:document.getElementById('lf-co').value.trim(),contact:document.getElementById('lf-ct').value.trim(),note:document.getElementById('lf-no').value.trim(),ts:Date.now()});
+  save();closeLog();renderAll();renderRem();
+}
+function delEntry(id){entries=entries.filter(e=>e.id!==id);save();renderAll();renderRem();}
+function fmt(ts){
+  const d=new Date(ts),now=new Date(),diff=now-d;
+  if(diff<6e4)return'just now';if(diff<36e5)return Math.round(diff/6e4)+'m ago';
+  if(diff<864e5)return Math.round(diff/36e5)+'h ago';if(diff<6048e5)return Math.round(diff/864e5)+'d ago';
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+}
+function eHTML(e,del){
+  const Ty=T[e.type];
+  const badge='<span style="font-size:10px;padding:2px 6px;border-radius:9px;background:var(--bg2);color:var(--t2);margin-left:5px">'+e.status+'</span>';
+  return'<div class="fi"><div class="fic '+Ty.ic+'"><i class="ti '+Ty.icon+'"></i></div><div class="fm"><div class="ft"><span class="fl">'+Ty.label+badge+'</span><span class="fti">'+fmt(e.ts)+'</span></div>'+(e.company?'<div class="fc">'+e.company+(e.contact?' · '+e.contact:'')+'</div>':'')+(e.note?'<div class="fn">'+e.note+'</div>':'')+'</div>'+(del?'<button class="dbt" onclick="delEntry('+e.id+')"><i class="ti ti-x"></i></button>':'')+'</div>';
+}
+function renderFeed(id,data){const el=document.getElementById(id);if(!el)return;el.innerHTML=data.length?data.map(e=>eHTML(e,true)).join(''):'<div class="empty">No activity yet</div>';}
+function renderAll(){renderFeed('recent-feed',entries.slice(0,5));}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function renderRoles(){
+  const el=document.getElementById('rcards');if(!el)return;
+  if(!roles.length){el.innerHTML='<div class="empty">No roles yet.</div>';return;}
+  el.innerHTML=roles.map(rp=>{
+    const isOpen=expanded.has(rp.id),isEd=editing.has(rp.id);
+    const rEnt=entries.filter(e=>e.company&&e.company.toLowerCase()===rp.company.toLowerCase()).slice(0,3);
+    const body=isEd?'<div class="rfgrid"><div class="rfield"><div class="rfl">Company</div><div class="rfv"><input id="re_co_'+rp.id+'" value="'+esc(rp.company)+'"/></div></div><div class="rfield"><div class="rfl">Role title</div><div class="rfv"><input id="re_ti_'+rp.id+'" value="'+esc(rp.title)+'"/></div></div><div class="rfield"><div class="rfl">Status</div><div class="rfv"><select id="re_st_'+rp.id+'">'+['Found & saved','Applied','Interview','Offer received','Rejected'].map(s=>'<option'+(s===rp.status?' selected':'')+'>'+s+'</option>').join('')+'</select></div></div><div class="rfield"><div class="rfl">Compensation</div><div class="rfv"><input id="re_cm_'+rp.id+'" value="'+esc(rp.comp)+'" placeholder="e.g. $200K"/></div></div><div class="rfield"><div class="rfl">Key contact</div><div class="rfv"><input id="re_ct_'+rp.id+'" value="'+esc(rp.contact)+'"/></div></div><div class="rfield"><div class="rfl">Posting URL</div><div class="rfv"><input id="re_ur_'+rp.id+'" value="'+esc(rp.url)+'" placeholder="https://..."/></div></div></div><div class="rnf"><div class="rfl" style="margin-bottom:3px">Notes</div><div class="rfv"><textarea id="re_no_'+rp.id+'">'+esc(rp.notes)+'</textarea></div></div><div class="ract"><button class="bda" onclick="delRole(\''+rp.id+'\')">Delete</button><button class="bs" onclick="cancelEd(\''+rp.id+'\')">Cancel</button><button class="bp" onclick="saveEd(\''+rp.id+'\')">Save</button></div>'
+    :'<div class="rfgrid"><div class="rfield"><div class="rfl">Compensation</div><div class="rfv">'+(esc(rp.comp)||'—')+'</div></div><div class="rfield"><div class="rfl">Key contact</div><div class="rfv">'+(esc(rp.contact)||'—')+'</div></div><div class="rfield"><div class="rfl">Posting</div><div class="rfv">'+(rp.url?'<a href="'+esc(rp.url)+'" target="_blank"><i class="ti ti-external-link" style="font-size:11px;vertical-align:-1px;margin-right:2px"></i>View posting</a>':'—')+'</div></div></div>'+(rp.notes?'<div class="rnf"><div class="rfl" style="margin-bottom:3px">Notes</div><div style="font-size:12px;color:var(--t2);line-height:1.6">'+esc(rp.notes).replace(/\n/g,'<br>')+'</div></div>':'')+(rEnt.length?'<div class="amini"><h4>Recent activity</h4>'+rEnt.map(e=>'<div class="mitem"><span class="mil">'+T[e.type].label+' · '+e.status+'</span><span class="mit">'+fmt(e.ts)+'</span></div>').join('')+'</div>':'')+'<div class="ract"><button class="bs" style="font-size:11px;padding:4px 9px" onclick="startEd(\''+rp.id+'\')"><i class="ti ti-edit" style="font-size:11px;vertical-align:-1px;margin-right:2px"></i>Edit</button></div>';
+    return'<div class="rcard" id="rc_'+rp.id+'"><div class="rch" onclick="togRole(\''+rp.id+'\')"><div class="rchl"><div class="rchco">'+esc(rp.company)+'</div><div class="rchti">'+esc(rp.title)+'</div></div><div class="rchr"><span class="spill '+(SC[rp.status]||'sp-sav')+'">'+rp.status+'</span><i class="ti '+(isOpen?'ti-chevron-up':'ti-chevron-down')+'" style="font-size:13px;color:var(--t3)"></i></div></div><div class="rcb'+(isOpen?' on':'')+'">'+body+'</div></div>';
+  }).join('');
+}
+function togRole(id){if(expanded.has(id))expanded.delete(id);else expanded.add(id);renderRoles();}
+function startEd(id){editing.add(id);expanded.add(id);renderRoles();}
+function cancelEd(id){editing.delete(id);renderRoles();}
+function saveEd(id){
+  const rp=roles.find(r=>r.id===id);if(!rp)return;
+  rp.company=document.getElementById('re_co_'+id)?.value.trim()||rp.company;
+  rp.title=document.getElementById('re_ti_'+id)?.value.trim()||rp.title;
+  rp.status=document.getElementById('re_st_'+id)?.value||rp.status;
+  rp.comp=document.getElementById('re_cm_'+id)?.value.trim()||'';
+  rp.contact=document.getElementById('re_ct_'+id)?.value.trim()||'';
+  rp.url=document.getElementById('re_ur_'+id)?.value.trim()||'';
+  rp.notes=document.getElementById('re_no_'+id)?.value||'';
+  editing.delete(id);saveRoles();renderRoles();
+}
+function delRole(id){if(!confirm('Delete this role profile?'))return;roles=roles.filter(r=>r.id!==id);editing.delete(id);expanded.delete(id);saveRoles();renderRoles();}
+function addRole(){
+  const nr={id:'rp_'+Date.now(),company:'',title:'',status:'Found & saved',comp:'',contact:'',url:'',notes:''};
+  roles.unshift(nr);expanded.add(nr.id);editing.add(nr.id);saveRoles();renderRoles();
+}
+function loadPasted(){
+  const raw=document.getElementById('scan-paste').value.trim();
+  try{
+    const data=JSON.parse(raw);if(!data||!data.emails)throw new Error('bad');
+    reviews=data.emails.map((item,i)=>({...item,_id:'ri_'+Date.now()+'_'+i,_dismissed:false,_approved:false}));
+    saveRev();renderReview();document.getElementById('scan-paste').value='';
+  }catch(e){alert('Could not parse. Paste the full JSON block starting with {"emails":[');}
+}
+function renderReview(){
+  const pend=reviews.filter(r=>!r._dismissed&&!r._approved);
+  const ra=document.getElementById('rv-area');
+  const pm=document.getElementById('rv-msg');if(pm)pm.style.display='none';
+  if(!pend.length){ra.innerHTML='<div class="pnotice">All emails reviewed.</div>';return;}
+  const tl={email:'Email',role:'Role',meeting:'Meeting',linkedin:'LinkedIn'};
+  let h='<div class="appbar"><span><i class="ti ti-inbox" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i>'+pend.length+' to review</span><button class="bsu" style="font-size:11px;padding:4px 12px" onclick="appAll()">Log all</button></div><div class="rvlist">';
+  pend.forEach(item=>{
+    const Ty=T[item.type]||T.email;
+    const sts=Ty.s.map(s=>'<option'+(s===item.status?' selected':'')+'>'+s+'</option>').join('');
+    h+='<div class="rvi" id="'+item._id+'"><div class="rvtop"><span class="rvsub">'+(item.subject||'(no subject)')+'</span><span class="rvdt">'+(item.date||'')+'</span></div><div class="rvfr"><i class="ti ti-mail" style="font-size:11px;vertical-align:-1px;margin-right:2px"></i>'+(item.from||'')+'</div><span class="rvbadge '+(item.type||'email')+'">'+(tl[item.type]||'Email')+'</span>'+(item.note?'<div class="rvnote">'+item.note+'</div>':'')+'<div class="rvf"><input type="text" id="co_'+item._id+'" value="'+(item.company||'')+'" placeholder="Company"/><input type="text" id="ct_'+item._id+'" value="'+(item.contact||'')+'" placeholder="Contact / role"/><select id="ty_'+item._id+'" onchange="updType(\''+item._id+'\',this.value)">'+Object.entries(T).map(([k,v])=>'<option value="'+k+'"'+(k===item.type?' selected':'')+'>'+v.label+'</option>').join('')+'</select><select id="st_'+item._id+'">'+sts+'</select></div><div class="rva"><button class="bs" style="font-size:11px;padding:4px 9px" onclick="disRev(\''+item._id+'\')"><i class="ti ti-x" style="font-size:11px;vertical-align:-1px"></i> Skip</button><button class="bsu" style="font-size:11px;padding:4px 9px" onclick="appItem(\''+item._id+'\')"><i class="ti ti-check" style="font-size:11px;vertical-align:-1px"></i> Log this</button></div></div>';
+  });
+  h+='</div>';ra.innerHTML=h;
+}
+function updType(id,t){const item=reviews.find(r=>r._id===id);if(item){item.type=t;document.getElementById('st_'+id).innerHTML=T[t].s.map(s=>'<option>'+s+'</option>').join('');}}
+function appItem(id){
+  const item=reviews.find(r=>r._id===id);if(!item)return;
+  entries.unshift({id:Date.now()+Math.random(),type:document.getElementById('ty_'+id)?.value||item.type,status:document.getElementById('st_'+id)?.value||item.status,company:document.getElementById('co_'+id)?.value.trim()||'',contact:document.getElementById('ct_'+id)?.value.trim()||'',note:item.note||'',ts:Date.now()});
+  item._approved=true;save();saveRev();renderAll();renderReview();renderRem();
+}
+function disRev(id){const item=reviews.find(r=>r._id===id);if(item){item._dismissed=true;saveRev();renderReview();}}
+function appAll(){
+  reviews.filter(r=>!r._dismissed&&!r._approved).forEach(item=>{
+    entries.unshift({id:Date.now()+Math.random(),type:document.getElementById('ty_'+item._id)?.value||item.type,status:document.getElementById('st_'+item._id)?.value||item.status,company:document.getElementById('co_'+item._id)?.value.trim()||'',contact:document.getElementById('ct_'+item._id)?.value.trim()||'',note:item.note||'',ts:Date.now()});
+    item._approved=true;
+  });
+  save();saveRev();renderAll();renderReview();renderRem();
+}
+function renderPipe(){
+  const byC={};
+  entries.forEach(e=>{if(!e.company)return;const k=e.company.toLowerCase();if(!byC[k])byC[k]={name:e.company,entries:[],lastTs:0};byC[k].entries.push(e);if(e.ts>byC[k].lastTs)byC[k].lastTs=e.ts;});
+  const cols={res:[],rea:[],con:[],int:[]};
+  Object.values(byC).forEach(c=>{
+    const types=new Set(c.entries.map(e=>e.type));const sts=new Set(c.entries.map(e=>e.status.toLowerCase()));
+    let stage='res';
+    if(sts.has('interview')||sts.has('completed'))stage='int';
+    else if(types.has('meeting')||types.has('email'))stage='con';
+    else if(types.has('linkedin'))stage='rea';
+    const le=c.entries.find(e=>e.ts===c.lastTs);
+    cols[stage].push({...c,ll:le?T[le.type].label:''});
+  });
+  ['res','rea','con','int'].forEach(s=>{
+    const el=document.getElementById('pp-'+s);if(!el)return;
+    el.innerHTML=cols[s].length?cols[s].map(c=>'<div class="pc" onclick="goRole(\''+c.name+'\')"><div class="pcc">'+c.name+'</div><div class="pcr">'+c.entries.length+' action'+(c.entries.length!==1?'s':'')+'</div><div class="pcl">Last: '+c.ll+'</div></div>').join(''):'<div class="pcmt">None yet</div>';
+  });
+}
+function goRole(company){
+  const rp=roles.find(r=>r.company.toLowerCase()===company.toLowerCase());
+  if(rp)expanded.add(rp.id);
+  showTab('roles',document.querySelectorAll('.nb')[1]);
+  setTimeout(()=>{const el=document.getElementById('rc_'+(rp?.id));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},100);
+}
+function renderWeek(){
+  const wa=Date.now()-7*864e5,wk=entries.filter(e=>e.ts>=wa);
+  document.getElementById('sw-t').textContent=wk.length;
+  document.getElementById('sw-l').textContent=wk.filter(e=>e.type==='linkedin').length;
+  document.getElementById('sw-r').textContent=wk.filter(e=>e.type==='role').length;
+  document.getElementById('sw-m').textContent=wk.filter(e=>e.type==='meeting').length;
+  const cnt={};Object.keys(T).forEach(t=>cnt[t]=wk.filter(e=>e.type===t).length);
+  const mx=Math.max(...Object.values(cnt),1);
+  document.getElementById('wbars').innerHTML=Object.entries(T).map(([k,Ty])=>'<div class="brow"><span class="blbl">'+(k==='linkedin'?'LinkedIn':k==='email'?'Email':k==='role'?'Roles':k==='meeting'?'Meetings':'Built')+'</span><div class="btrk"><div class="bfil '+Ty.cls+'" style="width:'+Math.round(cnt[k]/mx*100)+'%"></div></div><span class="bcnt">'+cnt[k]+'</span></div>').join('');
+  const cc={};wk.forEach(e=>{if(e.company)cc[e.company]=(cc[e.company]||0)+1;});
+  const sorted=Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  document.getElementById('wtops').innerHTML=sorted.length?sorted.map(([n,c])=>'<div class="tcrow"><span class="tcn">'+n+'</span><span class="tcc">'+c+' action'+(c!==1?'s':'')+'</span></div>').join(''):'<div style="font-size:12px;color:var(--t3);padding:6px 0">No companies logged this week</div>';
+}
+load();
+</script>
+</body>
+</html>
